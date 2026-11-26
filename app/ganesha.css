@@ -1,0 +1,222 @@
+/* ----- Position of the cutout on the Opening screen (percent of the scene) -----
+   Tune these three if the cutout is not exactly over the baked-in Ganesha.   */
+.life-ganesha {
+  --gx: 19.23%; /* left edge */
+  --gy: 27.49%; /* top edge */
+  --gw: 61.54%; /* width (height follows the image shape) */
+
+  position: absolute;
+  left: var(--gx);
+  top: var(--gy);
+  width: var(--gw);
+  aspect-ratio: 481 / 606;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Breathing + very slight head sway. It only grows (never shrinks or lifts),
+   so it always keeps covering the picture underneath. */
+.lg-breathe {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation:
+    lg-breathe 5s ease-in-out infinite,
+    lg-sway 9s ease-in-out infinite;
+}
+@keyframes lg-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.012, 1.024);
+  }
+}
+@keyframes lg-sway {
+  0%,
+  100% {
+    rotate: -0.35deg;
+  }
+  50% {
+    rotate: 0.35deg;
+  }
+}
+
+.lg-body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Ears: each is a copy of the cutout, cut to the ear and rotated ---------- */
+.lg-ear {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.lg-ear-l {
+  clip-path: polygon(
+    13.7% 33.8%,
+    19.8% 28.9%,
+    29.1% 27.7%,
+    33.3% 30.5%,
+    33.3% 43.2%,
+    27% 46.9%,
+    18.7% 44.9%,
+    14.1% 38.9%
+  );
+  transform-origin: 34.3% 38.8%;
+  animation: lg-ear-l 5.6s ease-in-out infinite;
+}
+.lg-ear-r {
+  clip-path: polygon(
+    67.6% 24.8%,
+    74.8% 21.1%,
+    82.1% 23.1%,
+    84.6% 28.9%,
+    82.1% 37.1%,
+    74.8% 42.1%,
+    68.6% 41.3%,
+    66.9% 33%
+  );
+  transform-origin: 67.6% 33%;
+  animation: lg-ear-r 5.6s ease-in-out 0.4s infinite;
+}
+@keyframes lg-ear-l {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-2.2deg);
+  }
+  55% {
+    transform: rotate(0.6deg);
+  }
+  70% {
+    transform: rotate(-1.2deg);
+  }
+}
+@keyframes lg-ear-r {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(2.2deg);
+  }
+  55% {
+    transform: rotate(-0.6deg);
+  }
+  70% {
+    transform: rotate(1.2deg);
+  }
+}
+
+/* ---------- Blinking ---------- */
+.lg-lid {
+  position: absolute;
+  background: #eebd96; /* skin colour around the eyes */
+  border-radius: 48%;
+  box-shadow:
+    0 0 2px 1px #eebd96,
+    inset 0 -1.5px 0 rgba(70, 38, 30, 0.6);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: lg-blink 5.4s infinite;
+}
+.lg-lid-l {
+  left: 36%;
+  top: 31.8%;
+  width: 8.2%;
+  height: 4.9%;
+}
+.lg-lid-r {
+  left: 55.3%;
+  top: 28.8%;
+  width: 7.4%;
+  height: 4.8%;
+  animation-delay: 0.015s;
+}
+@keyframes lg-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(0);
+  }
+  94% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0);
+  }
+}
+
+/* ---------- Soft pink glow on the lotus (clipped to the Ganesha shape) ---------- */
+.lg-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 88%,
+    rgba(255, 150, 190, 0.55),
+    rgba(255, 150, 190, 0) 60%
+  );
+  mix-blend-mode: screen;
+  -webkit-mask-image: url(/images/site/ganesha.png);
+  mask-image: url(/images/site/ganesha.png);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  animation: lg-glow 4.2s ease-in-out infinite;
+}
+@keyframes lg-glow {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-breathe,
+  .lg-ear,
+  .lg-lid,
+  .lg-glow {
+    animation: none;
+  }
+}
+
+/* Remove all visible image borders around animated Ganesha */
+.life-ganesha,
+.lg-breathe,
+.lg-body,
+.lg-ear,
+.lg-ear-l,
+.lg-ear-r {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+/* Ensure images blend seamlessly with the invitation */
+.lg-body,
+.lg-ear {
+  display: block;
+  border: 0 !important;
+  outline: 0 !important;
+  object-fit: contain;
+}
+
+/* Prevent unwanted image highlighting */
+.life-ganesha img {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}

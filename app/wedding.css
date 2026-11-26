@@ -1,0 +1,305 @@
+.wedding-root {
+  min-height: 100dvh;
+  background: #fbeee8;
+  color: #5a1630;
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* ---------- Opening scene: full screen on mobile and desktop ---------- */
+.opening {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: 10;
+  background: #fbeee8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #fff4ee, #f9d9d9);
+}
+.loader-mark {
+  opacity: 0;
+  animation: fade-in 0.8s ease forwards;
+  font-family: var(--font-cinzel), serif;
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 6px;
+  color: #8a2450;
+}
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Blurred backdrop (fills the sides on desktop) */
+.par-bg {
+  position: absolute;
+  inset: -4%;
+  will-change: transform;
+}
+.backdrop-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) saturate(1.1);
+  transform: scale(1.1);
+}
+
+/* The scene keeps the exact shape of your image, so overlays never drift */
+.scene-box {
+  position: relative;
+  z-index: 5;
+  width: min(100vw, calc(100dvh * var(--ar, 0.462)));
+  aspect-ratio: var(--ar, 0.462);
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform;
+}
+.scene-zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 40%;
+  animation: none;
+
+  /* ----- Tune these if an overlay is slightly off (percent of the image) ----- */
+  --lx: 44.15%; /* left eye, horizontal */
+  --ly: 39.76%; /* left eye, vertical */
+  --rx: 55.4%; /* right eye, horizontal */
+  --ry: 38.86%; /* right eye, vertical */
+  --lid: #f1d3b8; /* skin colour around the eyes */
+  --seal-x: 50%; /* seal, horizontal centre */
+  --seal-y: 82.1%; /* seal, vertical centre */
+}
+.scene-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* ---------- Ganesha blinking ---------- */
+.eyelid {
+  position: absolute;
+  width: 4.6%;
+  height: 2.4%;
+  margin-left: -2.3%;
+  margin-top: -1.2%;
+  border-radius: 50%;
+  background: var(--lid);
+  box-shadow: inset 0 -1.5px 0 rgba(90, 50, 40, 0.5);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: blink 4.6s infinite;
+  pointer-events: none;
+}
+.eyelid.l {
+  left: var(--lx);
+  top: var(--ly);
+}
+.eyelid.r {
+  left: var(--rx);
+  top: var(--ry);
+  animation-delay: 0.02s;
+}
+@keyframes blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(0);
+  }
+  93%,
+  95% {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- Shimmer over the text panel ---------- */
+.shine {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 65.4%;
+  height: 24.6%;
+  border-radius: 24px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  left: -60%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  animation: shine 7s ease-in-out 3s infinite;
+}
+@keyframes shine {
+  0% {
+    left: -60%;
+  }
+  22%,
+  100% {
+    left: 130%;
+  }
+}
+
+/* ---------- Seal (clickable spot over your seal) ---------- */
+.seal-spot {
+  position: absolute;
+  left: var(--seal-x);
+  top: var(--seal-y);
+  width: 19%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.seal-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.seal-hit:disabled {
+  cursor: default;
+}
+.seal-hit:focus-visible,
+.music-fab:focus-visible {
+  outline: 3px solid #1f5fbf;
+  outline-offset: 3px;
+}
+.seal-ring {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 2px solid #e8c56a;
+  opacity: 0;
+  animation: seal-ring 2.2s ease-out 3.5s infinite;
+}
+@keyframes seal-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.seal-burst {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 160, 0.95),
+    rgba(255, 200, 100, 0) 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Petals ---------- */
+.petals {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  pointer-events: none;
+}
+.petal {
+  position: absolute;
+  top: -30px;
+  border-radius: 70% 0 70% 30%;
+  opacity: 0;
+  animation: petal-fall linear infinite;
+  will-change: transform;
+}
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(var(--rot));
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift), 108vh, 0)
+      rotate(calc(var(--rot) + 520deg));
+    opacity: 0;
+  }
+}
+
+/* ---------- Music button ---------- */
+.music-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #c9a24a;
+  background: rgba(255, 248, 242, 0.92);
+  color: #6b1d3a;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(90, 22, 48, 0.25);
+}
+
+/* ---------- Placeholder after the opening (replaced in Stage 2) ---------- */
+.after-opening {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals,
+  .scene-zoom,
+  .eyelid,
+  .seal-ring,
+  .shine::after {
+    animation: none;
+  }
+  .petals {
+    display: none;
+  }
+}

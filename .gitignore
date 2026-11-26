@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# backup files
+*.bak
+
+# generated Hindi build output
+/out-hindi/
+
+*.backup
+*.bak
